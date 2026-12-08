@@ -1,0 +1,6 @@
+librosa
+scipy
+numpy
+fastdtw
+sounddevice
+streamlit
