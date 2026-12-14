@@ -47,6 +47,8 @@ def extract_features(audio_path: str, n_mfcc: int = 13):
     # Stack: 13 static + 13 velocity + 13 acceleration = 39 features per frame
     combined_features = np.vstack([mfcc, mfcc_delta, mfcc_delta2])
 
-    # 5. Cepstral Mean Subtraction (normalize against mic volume/distance)
-    normalized = combined_features - np.mean(combined_features, axis=1, keepdims=True)
+    # 5. Cepstral Mean and Variance Normalization (normalize against mic volume/distance)
+    mean = np.mean(combined_features, axis=1, keepdims=True)
+    std = np.std(combined_features, axis=1, keepdims=True)
+    normalized = (combined_features - mean) / (std + 1e-8)
     return normalized
